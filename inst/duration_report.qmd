@@ -3,7 +3,7 @@ format: html
 title: "Pilot interview duration"
 subtitle: "For R0 and R1 questionnaires"
 toc: true
-toc-depth: 2
+toc-depth: 3
 theme: [default, custom.scss]
 # params:
 #   proj_dir: ""
@@ -55,7 +55,9 @@ reactable::reactable(
 
 ```
 
-## R1: Comparison of designs 1 and 2
+## R1
+
+### Comparison of designs 1 and 2
 
 
 ```{r}
@@ -118,6 +120,62 @@ reactable::reactable(
     reactable::colGroup(
       name = "Design 2",
       columns = grep(x = names(r1), pattern = "_d2$", value = TRUE)
+    )
+  ),
+  fullWidth = FALSE,
+  searchable = TRUE,
+  striped = TRUE,
+  theme = fcdo_theme,
+  defaultPageSize = 15
+)
+
+```
+
+### Design 1 details
+
+```{r}
+#| label: duration for design 1, with more stats
+
+reactable::reactable(
+  data = d1,
+  defaultColDef = reactable::colDef(
+    maxWidth = 100,
+    format = reactable::colFormat(
+      digits = 2
+    )
+  ),
+  columns = list(
+    section = reactable::colDef(width = 200),
+    n_obs = reactable::colDef(
+      format = reactable::colFormat(separators = TRUE)
+    )
+  ),
+  fullWidth = FALSE,
+  searchable = TRUE,
+  striped = TRUE,
+  theme = fcdo_theme,
+  defaultPageSize = 15
+)
+
+```
+
+### Design 2 details
+
+```{r}
+#| label: duration for design 2, with more stats
+
+reactable::reactable(
+  data = d2,
+  defaultColDef = reactable::colDef(
+    maxWidth = 100,
+    format = reactable::colFormat(
+      digits = 2
+    )
+  ),
+  columns = list(
+    section = reactable::colDef(width = 200),
+    n_obs = reactable::colDef(
+      format = reactable::colFormat(separators = TRUE)
     )
   ),
   fullWidth = FALSE,
