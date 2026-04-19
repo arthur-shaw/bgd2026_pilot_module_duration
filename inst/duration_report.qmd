@@ -1,0 +1,127 @@
+---
+format: html
+title: "Pilot interview duration"
+subtitle: "For R0 and R1 questionnaires"
+toc: true
+toc-depth: 2
+theme: [default, custom.scss]
+# params:
+#   proj_dir: ""
+embed-resources: true
+execute: 
+  eval: true
+  echo: false
+  warning: false
+  error: false
+---
+
+```{r}
+#| label: define theme
+
+fcdo_theme <- reactable::reactableTheme(
+  headerStyle = list(
+    background = "#012069",
+    color = "white"
+  ),
+  stripedColor = "hsla(222.12,98.11%,20.78%,0.15)",
+)
+
+```
+
+## R0
+
+```{r}
+#| label: duration by section
+
+reactable::reactable(
+  data = targets::tar_read(r0_duration_by_section),
+  defaultColDef = reactable::colDef(
+    maxWidth = 100,
+    format = reactable::colFormat(
+      digits = 2
+    )
+  ),
+  columns = list(
+    section = reactable::colDef(width = 200),
+    n_obs = reactable::colDef(
+      format = reactable::colFormat(separators = TRUE)
+    )
+  ),
+  fullWidth = FALSE,
+  searchable = TRUE,
+  striped = TRUE,
+  theme = fcdo_theme
+)
+
+```
+
+## R1: Comparison of designs 1 and 2
+
+
+```{r}
+#| label: join duration data from designs 1 and 2
+
+# load duration data and rename non-key columns to avoid collision upon joining
+# by appending a design suffix
+
+# design 1
+d1 <- targets::tar_read(r1_d1_duration_by_section) |>
+	dplyr::rename_with(
+    .f = ~ dplyr::if_else(
+      condition = .x != "section",
+      true = paste0(.x, "_d1"),
+      false = .x
+    )
+  )
+
+# design 2
+d2 <- targets::tar_read(r1_d2_duration_by_section) |>
+	dplyr::rename_with(
+    .f = ~ dplyr::if_else(
+      condition = .x != "section",
+      true = paste0(.x, "_d2"),
+      false = .x
+    )
+  )
+
+# join them together for round 1
+r1 <- dplyr::left_join(d1, d2, by = "section") |>
+	dplyr::select(-dplyr::matches("(sd|min|max)"))
+
+```
+
+```{r}
+#| label: duration by section, comparing designs 1 and 2
+
+reactable::reactable(
+  data = r1,
+  defaultColDef = reactable::colDef(
+    maxWidth = 100,
+    format = reactable::colFormat(
+      digits = 2
+    )
+  ),
+  columns = list(
+    section = reactable::colDef(width = 200),
+    n_obs = reactable::colDef(
+      format = reactable::colFormat(separators = TRUE)
+    )
+  ),
+  columnGroups = list(
+    reactable::colGroup(
+      name = "Design 1",
+      columns = grep(x = names(r1), pattern = "_d1$", value = TRUE)
+    ),
+    reactable::colGroup(
+      name = "Design 2",
+      columns = grep(x = names(r1), pattern = "_d2$", value = TRUE)
+    )
+  ),
+  fullWidth = FALSE,
+  searchable = TRUE,
+  striped = TRUE,
+  theme = fcdo_theme,
+  defaultPageSize = 15
+)
+
+```

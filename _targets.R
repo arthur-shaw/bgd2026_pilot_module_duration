@@ -57,5 +57,6 @@ targets::tar_source(paths_plans)
 list(
   targets_prepare_metadata,
   targets_prepare_paradata,
-  targets_compute_stats
+  targets_compute_stats,
+  targets_render_report
 )
