@@ -30,7 +30,7 @@ targets_prepare_paradata <- list(
   targets::tar_target(
     name = r1_d1_paradata_w_sections,
     command = add_sections_to_events(
-      event_duration_df = r1_d2_paradata,
+      event_duration_df = r1_d1_paradata,
       variables_by_section_df = r1_variables_by_section
     )
   ),
