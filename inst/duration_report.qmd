@@ -103,7 +103,10 @@ reactable::reactable(
   ),
   columns = list(
     section = reactable::colDef(width = 200),
-    n_obs = reactable::colDef(
+    n_obs_d1 = reactable::colDef(
+      format = reactable::colFormat(separators = TRUE)
+    ),
+    n_obs_d2 = reactable::colDef(
       format = reactable::colFormat(separators = TRUE)
     )
   ),
